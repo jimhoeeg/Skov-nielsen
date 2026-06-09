@@ -6,7 +6,7 @@
 <title>Bilpsykologen — Skov & Nielsen Biler, Bramming</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Marcellus&display=swap" rel="stylesheet">
 <style>
     :root {
         --bg: #ffffff;
@@ -16,12 +16,13 @@
         --ink-soft: #4a525a;
         --muted: #8b9199;
         --line: #e4e4e0;
-        --line-strong: #1a1f26;
         --dark: #000000;
         --dark-card: #4f555a;
         --blue: #3563e9;
         --blue-dark: #244cc4;
         --blue-soft: #eaf0ff;
+        --green: #2f8a4a;
+        --amber: #c98a18;
         --shadow: 0 18px 50px rgba(15, 20, 25, 0.08), 0 4px 12px rgba(15, 20, 25, 0.04);
         --shadow-strong: 0 24px 70px rgba(15, 20, 25, 0.14), 0 6px 16px rgba(15, 20, 25, 0.06);
         --radius: 14px;
@@ -46,7 +47,7 @@
         flex-direction: column;
     }
 
-    /* Header (mimicking the real site) */
+    /* Header */
     .site-header {
         background: #fff;
         border-bottom: 1px solid var(--line);
@@ -66,28 +67,39 @@
     .brand {
         display: flex;
         align-items: center;
-        gap: 12px;
+        gap: 14px;
         text-decoration: none;
         color: var(--ink);
     }
-    .logo-mark {
-        width: 42px; height: 42px;
+    .brand-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .brand-circle {
+        width: 44px;
+        height: 44px;
         border-radius: 50%;
         border: 1.5px solid var(--ink);
-        background: #fff;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 900;
-        font-size: 13px;
-        letter-spacing: 0.5px;
+        font-family: 'Marcellus', serif;
+        font-size: 16px;
+        letter-spacing: 1px;
         color: var(--ink);
+        flex-shrink: 0;
     }
-    .brand-name {
-        font-weight: 900;
-        font-size: 17px;
-        letter-spacing: 2.5px;
+    .brand-wordmark {
+        font-family: 'Marcellus', serif;
+        font-size: 18px;
+        letter-spacing: 3px;
+        color: var(--ink);
         white-space: nowrap;
+        font-weight: 400;
+    }
+    @media (min-width: 640px) {
+        .brand-wordmark { font-size: 22px; letter-spacing: 4px; }
     }
     .nav {
         display: none;
@@ -96,7 +108,7 @@
         font-weight: 700;
         color: var(--ink);
     }
-    @media (min-width: 900px) {
+    @media (min-width: 980px) {
         .nav { display: flex; }
     }
     .nav a {
@@ -110,13 +122,14 @@
         background: var(--blue);
         color: #fff;
         text-decoration: none;
-        padding: 12px 26px;
+        padding: 11px 22px;
         border-radius: 999px;
         font-weight: 700;
         letter-spacing: 1.5px;
-        font-size: 13px;
+        font-size: 12px;
         text-transform: uppercase;
         transition: background 0.2s;
+        white-space: nowrap;
     }
     .kontakt-btn:hover { background: var(--blue-dark); }
 
@@ -175,7 +188,7 @@
 
     .card {
         width: 100%;
-        max-width: 680px;
+        max-width: 760px;
         background: #fff;
         border-radius: var(--radius);
         box-shadow: var(--shadow);
@@ -227,7 +240,7 @@
         to   { opacity: 0; transform: translateY(-12px); }
     }
 
-    /* Welcome stage */
+    /* Welcome */
     .welcome { text-align: center; padding: 6px 0 4px; }
     .welcome h2 {
         font-size: 26px;
@@ -369,10 +382,20 @@
         box-shadow: 0 14px 28px rgba(53, 99, 233, 0.32);
     }
     .btn:active { transform: translateY(0); }
+    .btn.btn-outline {
+        background: transparent;
+        color: var(--blue);
+        border: 1.5px solid var(--blue);
+        box-shadow: none;
+    }
+    .btn.btn-outline:hover {
+        background: var(--blue);
+        color: #fff;
+    }
     .btn .arrow { transition: transform 0.2s; font-size: 18px; }
     .btn:hover .arrow { transform: translateX(4px); }
 
-    /* Lead capture */
+    /* Form */
     .form-grid {
         display: flex;
         flex-direction: column;
@@ -397,7 +420,7 @@
         border-radius: 10px;
         background: #fff;
         color: var(--ink);
-        transition: border-color 0.2s, background 0.2s;
+        transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
     }
     .field input:focus {
         outline: none;
@@ -424,41 +447,8 @@
         margin-top: 14px;
     }
 
-    .diagnose-tease {
-        background: var(--dark);
-        color: #fff;
-        padding: 24px 22px;
-        border-radius: 12px;
-        margin-bottom: 24px;
-        text-align: center;
-    }
-    .diagnose-tease h3 {
-        margin: 0 0 6px;
-        font-size: 20px;
-        font-weight: 900;
-        letter-spacing: -0.2px;
-    }
-    .diagnose-tease p {
-        margin: 0;
-        color: #b8bcc0;
-        font-size: 14px;
-    }
-    .pulse {
-        display: inline-block;
-        width: 8px; height: 8px;
-        background: #3ecf6a;
-        border-radius: 50%;
-        margin-right: 8px;
-        animation: pulse 1.6s infinite;
-        vertical-align: middle;
-    }
-    @keyframes pulse {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.5; transform: scale(1.4); }
-    }
-
     /* Result */
-    .result-header { text-align: center; margin-bottom: 28px; }
+    .result-header { text-align: center; margin-bottom: 30px; }
     .result-badge {
         display: inline-block;
         background: var(--blue-soft);
@@ -500,31 +490,31 @@
         color: var(--ink-soft);
         font-size: 15px;
         margin: 0 auto;
-        max-width: 500px;
+        max-width: 520px;
     }
 
-    .recommend-title {
+    .section-title {
         font-size: 12px;
         font-weight: 700;
         letter-spacing: 2.5px;
         text-transform: uppercase;
         color: var(--blue);
-        margin: 32px 0 4px;
+        margin: 36px 0 4px;
         text-align: center;
     }
-    .recommend-sub {
+    .section-sub {
         text-align: center;
-        font-size: 18px;
+        font-size: 20px;
         font-weight: 900;
-        margin: 0 0 18px;
+        margin: 0 0 22px;
         letter-spacing: -0.3px;
     }
 
+    /* Cars */
     .cars {
         display: grid;
         grid-template-columns: 1fr;
         gap: 14px;
-        margin-bottom: 22px;
     }
     @media (min-width: 540px) {
         .cars { grid-template-columns: 1fr 1fr; }
@@ -552,10 +542,7 @@
         position: relative;
         overflow: hidden;
     }
-    .car-img svg {
-        width: 80%;
-        height: auto;
-    }
+    .car-img svg { width: 80%; height: auto; }
     .car-tag {
         position: absolute;
         top: 10px;
@@ -569,7 +556,7 @@
         letter-spacing: 0.5px;
         text-transform: uppercase;
     }
-    .car-body { padding: 16px 16px 16px; flex: 1; display: flex; flex-direction: column; }
+    .car-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
     .car-name {
         font-weight: 900;
         font-size: 16px;
@@ -593,7 +580,6 @@
         text-transform: uppercase;
         letter-spacing: 0.5px;
     }
-    .car-specs span { display: inline-flex; align-items: center; }
     .car-price {
         font-size: 18px;
         font-weight: 900;
@@ -627,9 +613,145 @@
     }
     .car .btn-small:hover { background: var(--blue-dark); }
 
+    /* Recommendations (advisor) */
+    .advisor-box {
+        background: var(--bg-soft);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 6px;
+    }
+    .advisor-intro {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+    }
+    .advisor-avatar {
+        width: 50px; height: 50px;
+        border-radius: 50%;
+        background: var(--dark);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Marcellus', serif;
+        font-size: 16px;
+        letter-spacing: 1px;
+        flex-shrink: 0;
+    }
+    .advisor-intro p {
+        margin: 0;
+        font-size: 14px;
+        color: var(--ink-soft);
+        line-height: 1.5;
+    }
+    .advisor-intro strong { color: var(--ink); display: block; margin-bottom: 2px; font-size: 13px; }
+    .reco-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .reco {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+    }
+    .reco-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 18px;
+    }
+    .reco-icon.green { background: #e8f6ec; color: var(--green); }
+    .reco-icon.amber { background: #faf0db; color: var(--amber); }
+    .reco-body { flex: 1; min-width: 0; }
+    .reco-title {
+        font-weight: 900;
+        font-size: 14px;
+        letter-spacing: -0.1px;
+        margin-bottom: 3px;
+        color: var(--ink);
+    }
+    .reco-desc {
+        font-size: 13px;
+        color: var(--ink-soft);
+        line-height: 1.45;
+    }
+    .reco-partner {
+        font-size: 11px;
+        color: var(--muted);
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        margin-top: 6px;
+    }
+
+    /* Lead form panel inside result */
+    .lead-panel {
+        background: var(--dark);
+        color: #fff;
+        border-radius: 14px;
+        padding: 26px 22px;
+        margin-top: 30px;
+    }
+    @media (min-width: 640px) {
+        .lead-panel { padding: 32px 32px; }
+    }
+    .lead-panel h3 {
+        font-size: 20px;
+        margin: 0 0 6px;
+        font-weight: 900;
+        letter-spacing: -0.3px;
+    }
+    .lead-panel p.lead-desc {
+        color: #b8bcc0;
+        font-size: 14px;
+        margin: 0 0 18px;
+    }
+    .lead-panel .field label { color: #fff; }
+    .lead-panel .field input {
+        background: #1a1a1a;
+        border-color: #2c2c2c;
+        color: #fff;
+    }
+    .lead-panel .field input::placeholder { color: #6a7077; }
+    .lead-panel .field input:focus {
+        background: #222;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(53, 99, 233, 0.22);
+    }
+    .lead-panel .field.error input {
+        border-color: #ff6c6c;
+        background: #2a1414;
+    }
+    .lead-panel .privacy { color: #6a7077; }
+
+    .success-box {
+        background: rgba(62, 207, 106, 0.10);
+        border: 1px solid rgba(62, 207, 106, 0.25);
+        border-radius: 10px;
+        padding: 18px 20px;
+        text-align: center;
+        color: #b8f0c4;
+    }
+    .success-box strong { color: #fff; display: block; margin-bottom: 4px; font-size: 16px; }
+
     .restart {
         text-align: center;
-        margin-top: 16px;
+        margin-top: 22px;
         padding-top: 18px;
         border-top: 1px solid var(--line);
     }
@@ -645,7 +767,7 @@
     }
     .restart button:hover { color: var(--ink); }
 
-    /* Footer (mimicking real site) */
+    /* Footer */
     footer.site-footer {
         background: var(--dark);
         color: #fff;
@@ -698,8 +820,10 @@
 <header class="site-header">
     <div class="header-inner">
         <a href="#" class="brand">
-            <div class="logo-mark">SN</div>
-            <div class="brand-name">SKOV &amp; NIELSEN</div>
+            <div class="brand-logo">
+                <div class="brand-circle">SN</div>
+                <div class="brand-wordmark">SKOV &amp; NIELSEN</div>
+            </div>
         </a>
         <nav class="nav">
             <a href="#">Hjem</a>
@@ -798,7 +922,6 @@
         }
     ];
 
-    // Bilbeholdning inspireret af Skov & Nielsens faktiske udvalg (sn-biler.dk / Bilbasen)
     const personas = {
         A: {
             name: "Den Logiske Hverdagshelt",
@@ -809,6 +932,13 @@
                 { name: "Skoda Octavia Combi", variant: "1.6 TDI Style", year: "2019", fuel: "Diesel", km: "118.000 km", price: "159.900", tag: "Familievenlig", body: "#5a4e3a", body2: "#352c1f" },
                 { name: "Nissan Qashqai", variant: "1.2 Dig-T 115 Visia", year: "2017", fuel: "Benzin", km: "98.000 km", price: "139.900", tag: "Driftsikker", body: "#7a3d3d", body2: "#4a1f1f" },
                 { name: "Ford C-Max", variant: "1.5 EcoBoost 163 Aut.", year: "2016", fuel: "Benzin", km: "112.000 km", price: "99.900", tag: "Familie-MPV", body: "#2f4a5a", body2: "#192a36" }
+            ],
+            advisor: "Som familiebilist anbefaler vi en pakke der holder hverdagsøkonomien stabil og bilen kørende mange år endnu.",
+            recos: [
+                { icon: "✓", iconClass: "green", title: "CarGarantie 24 mdr. udvidet garanti", desc: "Vi tilbyder 24 måneders udvidet reparationsgaranti på alle vores brugte biler – så uventede regninger ikke vælter familiebudgettet.", partner: "Partner · CarGarantie" },
+                { icon: "$", iconClass: "", title: "Familiefinansiering med fast lav rente", desc: "Vælg en løbetid på 60-96 måneder med et fast månedligt beløb. Vi finder den løsning, der passer din økonomi.", partner: "Partner · Santander &amp; Jyske Finans" },
+                { icon: "⛨", iconClass: "amber", title: "Kasko + ulykkesforsikring for hele familien", desc: "Tegn forsikring igennem os og få samlerabat, samt fri lånebil i hele perioden ved skade.", partner: "Partner · GF Forsikring" },
+                { icon: "↻", iconClass: "", title: "Vi tager din nuværende bil i bytte", desc: "Få en vurdering på 24 timer. Vi klarer alt papirarbejdet, og du undgår selv at skulle annoncere og fremvise.", partner: "Indbytning &amp; nummerplader" }
             ]
         },
         B: {
@@ -820,6 +950,13 @@
                 { name: "Ford Ranger", variant: "3.2 TDCi Wildtrak 4x4 Aut.", year: "2018", fuel: "Diesel", km: "152.000 km", price: "319.900", tag: "Eventyr", body: "#4a4a4a", body2: "#1c1c1c" },
                 { name: "BMW 3-serie Touring", variant: "320d xDrive M-Sport", year: "2019", fuel: "Diesel", km: "108.000 km", price: "289.900", tag: "Køreglæde", body: "#1f3550", body2: "#0c1a2b" },
                 { name: "Audi A4 Avant", variant: "2.0 TFSI quattro S-line", year: "2018", fuel: "Benzin", km: "94.000 km", price: "269.900", tag: "Designikon", body: "#3a3a3a", body2: "#161616" }
+            ],
+            advisor: "Til en premiumbil hører en premiumoplevelse – også når det gælder finansiering, forsikring og service.",
+            recos: [
+                { icon: "✓", iconClass: "green", title: "Premium-garanti med motor &amp; gearkasse-dækning", desc: "Udvidet 24 mdr. garanti inkl. alle elektroniske komfortsystemer – vigtigt på biler med avanceret teknik.", partner: "Partner · CarGarantie Premium" },
+                { icon: "$", iconClass: "", title: "Lav rente på op til 84 måneder", desc: "Skarp finansiering med lav udbetaling, så du kan køre din drømmebil hjem uden at binde hele opsparingen.", partner: "Partner · Jyske Finans" },
+                { icon: "⛨", iconClass: "amber", title: "Fuldkasko + vejhjælp i hele Europa", desc: "Få en samlet løsning med lav selvrisiko, fri lånebil, og vejhjælp – så du kan tage på weekendtur uden bekymringer.", partner: "Partner · GF Forsikring" },
+                { icon: "★", iconClass: "", title: "VIP-prøvetur derhjemme", desc: "Vi kører bilen ud til dig, så du kan prøve den på dine egne veje – uden forpligtelser.", partner: "Eksklusivt for Skov &amp; Nielsen-kunder" }
             ]
         },
         C: {
@@ -831,6 +968,13 @@
                 { name: "Hyundai Kona", variant: "Electric 64 kWh Trend", year: "2021", fuel: "El", km: "48.000 km", price: "229.900", tag: "Elbil", body: "#3a6650", body2: "#1c3a2c" },
                 { name: "VW Up!", variant: "1.0 MPI BlueMotion", year: "2019", fuel: "Benzin", km: "72.000 km", price: "79.900", tag: "Lavt forbrug", body: "#c44a4a", body2: "#7a2727" },
                 { name: "Skoda Citigo", variant: "iV 83 hk Ambition", year: "2020", fuel: "El", km: "41.000 km", price: "109.900", tag: "Bybil", body: "#4a7a6a", body2: "#234538" }
+            ],
+            advisor: "Når man kører grønt, handler det også om at sikre batteri, drivlinje og ladeløsning korrekt fra starten.",
+            recos: [
+                { icon: "⚡", iconClass: "green", title: "Batterigaranti &amp; sundhedscheck", desc: "Vi får målt batteriets faktiske kapacitet (SOH) inden køb og giver 24 mdr. udvidet garanti på højvoltskomponenter.", partner: "Partner · CarGarantie EV" },
+                { icon: "$", iconClass: "", title: "Grøn finansiering med lav rente", desc: "Særligt lav rente på el- og hybridbiler. Vi regner totaløkonomien igennem med dig, så du kender den reelle km-pris.", partner: "Partner · Santander Grøn" },
+                { icon: "⛨", iconClass: "amber", title: "Elbils-forsikring inkl. ladekabel", desc: "Dækning af ladekabel, hjemmelader og batteri – og fri vejhjælp ved tomt batteri.", partner: "Partner · GF Forsikring" },
+                { icon: "⌂", iconClass: "", title: "Rådgivning om hjemmelader", desc: "Vi hjælper dig med valg og montering af en hjemmelader, så du kan lade billigt og sikkert om natten.", partner: "Samarbejde med lokal el-installatør" }
             ]
         }
     };
@@ -842,7 +986,8 @@
         qIndex: 0,
         scores: { A: 0, B: 0, C: 0 },
         lead: { name: '', email: '', phone: '' },
-        result: null
+        result: null,
+        leadSubmitted: false
     };
 
     function transitionTo(renderFn) {
@@ -930,81 +1075,12 @@
                         state.qIndex++;
                         transitionTo(renderQuestion);
                     } else {
-                        state.step = 'lead';
-                        transitionTo(renderLeadCapture);
+                        state.result = computeResult();
+                        state.step = 'result';
+                        transitionTo(renderResult);
                     }
                 }, 380);
             });
-        });
-    }
-
-    function renderLeadCapture() {
-        card.innerHTML = `
-            <div class="stage">
-                <div class="progress-wrap">
-                    <div class="progress-meta">
-                        <span>Næsten færdig</span>
-                        <span>100%</span>
-                    </div>
-                    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
-                </div>
-
-                <div class="diagnose-tease">
-                    <h3><span class="pulse"></span>Diagnosen er klar</h3>
-                    <p>Bilpsykologen har stillet din diagnose</p>
-                </div>
-
-                <p class="lead" style="text-align:center; margin: 0 auto 24px; max-width: 480px; color: var(--ink-soft); font-size: 15px;">
-                    Indtast dine oplysninger for at se dit resultat og modtage dine personlige bil-anbefalinger fra Skov &amp; Nielsen i Bramming.
-                </p>
-
-                <form id="leadForm" novalidate>
-                    <div class="form-grid">
-                        <div class="field" id="f-name">
-                            <label for="name">Navn</label>
-                            <input id="name" type="text" autocomplete="name" placeholder="Dit fulde navn" />
-                            <div class="err-msg">Indtast venligst dit navn.</div>
-                        </div>
-                        <div class="field" id="f-email">
-                            <label for="email">E-mail</label>
-                            <input id="email" type="email" autocomplete="email" placeholder="dig@eksempel.dk" />
-                            <div class="err-msg">Indtast en gyldig e-mailadresse.</div>
-                        </div>
-                        <div class="field" id="f-phone">
-                            <label for="phone">Telefonnummer</label>
-                            <input id="phone" type="tel" autocomplete="tel" placeholder="12 34 56 78" />
-                            <div class="err-msg">Indtast venligst dit telefonnummer.</div>
-                        </div>
-                    </div>
-
-                    <button type="submit" class="btn">
-                        Se min diagnose <span class="arrow">→</span>
-                    </button>
-
-                    <p class="privacy">
-                        Vi gemmer dine oplysninger sikkert og deler dem aldrig med tredjepart.
-                    </p>
-                </form>
-            </div>
-        `;
-
-        document.getElementById('leadForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('name').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-
-            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-            document.getElementById('f-name').classList.toggle('error', !name);
-            document.getElementById('f-email').classList.toggle('error', !emailOk);
-            document.getElementById('f-phone').classList.toggle('error', !phone);
-            if (!name || !emailOk || !phone) return;
-
-            state.lead = { name, email, phone };
-            state.result = computeResult();
-            state.step = 'result';
-            transitionTo(renderResult);
         });
     }
 
@@ -1041,6 +1117,7 @@
     function renderResult() {
         const key = state.result;
         const p = personas[key];
+
         const carsHtml = p.cars.map(c => `
             <div class="car">
                 <div class="car-img">
@@ -1051,14 +1128,23 @@
                     <div class="car-name">${c.name}</div>
                     <div class="car-variant">${c.variant}</div>
                     <div class="car-specs">
-                        <span>${c.year}</span>
-                        <span>•</span>
-                        <span>${c.fuel}</span>
-                        <span>•</span>
+                        <span>${c.year}</span><span>•</span>
+                        <span>${c.fuel}</span><span>•</span>
                         <span>${c.km}</span>
                     </div>
                     <div class="car-price">${c.price} kr. <small>kontantpris</small></div>
                     <button class="btn-small" type="button">Book prøvetur</button>
+                </div>
+            </div>
+        `).join('');
+
+        const recosHtml = p.recos.map(r => `
+            <div class="reco">
+                <div class="reco-icon ${r.iconClass || ''}">${r.icon}</div>
+                <div class="reco-body">
+                    <div class="reco-title">${r.title}</div>
+                    <div class="reco-desc">${r.desc}</div>
+                    <div class="reco-partner">${r.partner}</div>
                 </div>
             </div>
         `).join('');
@@ -1073,9 +1159,47 @@
                     <p class="result-desc">${p.description}</p>
                 </div>
 
-                <div class="recommend-title">Anbefalede biler</div>
-                <p class="recommend-sub">Skov &amp; Nielsen anbefaler disse modeller til dig</p>
+                <div class="section-title">Anbefalede biler</div>
+                <p class="section-sub">Disse modeller passer til din profil</p>
                 <div class="cars">${carsHtml}</div>
+
+                <div class="section-title">Skov &amp; Nielsens rådgivning</div>
+                <p class="section-sub">Tryghedspakke skræddersyet til dig</p>
+                <div class="advisor-box">
+                    <div class="advisor-intro">
+                        <div class="advisor-avatar">SN</div>
+                        <p><strong>Et personligt råd fra Jakob &amp; Nikolaj</strong>${p.advisor}</p>
+                    </div>
+                    <div class="reco-list">${recosHtml}</div>
+                </div>
+
+                <div class="lead-panel" id="leadPanel">
+                    <h3>Vil du have personlige tilbud?</h3>
+                    <p class="lead-desc">Indtast dine oplysninger, så ringer vi dig op for at lave en uforpligtende beregning på finansiering, forsikring og din indbytningsbil.</p>
+                    <form id="leadForm" novalidate>
+                        <div class="form-grid">
+                            <div class="field" id="f-name">
+                                <label for="name">Navn</label>
+                                <input id="name" type="text" autocomplete="name" placeholder="Dit fulde navn" />
+                                <div class="err-msg">Indtast venligst dit navn.</div>
+                            </div>
+                            <div class="field" id="f-email">
+                                <label for="email">E-mail</label>
+                                <input id="email" type="email" autocomplete="email" placeholder="dig@eksempel.dk" />
+                                <div class="err-msg">Indtast en gyldig e-mailadresse.</div>
+                            </div>
+                            <div class="field" id="f-phone">
+                                <label for="phone">Telefonnummer</label>
+                                <input id="phone" type="tel" autocomplete="tel" placeholder="12 34 56 78" />
+                                <div class="err-msg">Indtast venligst dit telefonnummer.</div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn">
+                            Få personligt tilbud <span class="arrow">→</span>
+                        </button>
+                        <p class="privacy">Vi gemmer dine oplysninger sikkert og deler dem aldrig med tredjepart.</p>
+                    </form>
+                </div>
 
                 <div class="restart">
                     <button id="restartBtn" type="button">Tag testen igen</button>
@@ -1085,9 +1209,35 @@
 
         card.querySelectorAll('.car .btn-small').forEach(b => {
             b.addEventListener('click', () => {
-                b.textContent = "✓ Vi kontakter dig snarest";
-                b.style.background = "#2f8a4a";
+                const panel = document.getElementById('leadPanel');
+                if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const nameInput = document.getElementById('name');
+                if (nameInput) setTimeout(() => nameInput.focus(), 600);
             });
+        });
+
+        document.getElementById('leadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            document.getElementById('f-name').classList.toggle('error', !name);
+            document.getElementById('f-email').classList.toggle('error', !emailOk);
+            document.getElementById('f-phone').classList.toggle('error', !phone);
+            if (!name || !emailOk || !phone) return;
+
+            state.lead = { name, email, phone };
+            state.leadSubmitted = true;
+
+            const panel = document.getElementById('leadPanel');
+            panel.innerHTML = `
+                <div class="success-box">
+                    <strong>Tak, ${name.split(' ')[0]}!</strong>
+                    Vi har modtaget dine oplysninger og kontakter dig snarest med personlige tilbud.
+                </div>
+            `;
         });
 
         document.getElementById('restartBtn').addEventListener('click', () => {
@@ -1096,6 +1246,7 @@
             state.scores = { A: 0, B: 0, C: 0 };
             state.lead = { name: '', email: '', phone: '' };
             state.result = null;
+            state.leadSubmitted = false;
             transitionTo(renderWelcome);
         });
     }
