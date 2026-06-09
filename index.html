@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bilpsykologen — Skov & Nielsen, Bramming</title>
+<style>
+    :root {
+        --bg: #f4f3f0;
+        --card: #ffffff;
+        --ink: #1f1b18;
+        --ink-soft: #5a534d;
+        --muted: #8a827b;
+        --line: #ece8e2;
+        --brand: #3a2a1f;
+        --brand-2: #6b4a36;
+        --accent: #b8332a;
+        --accent-dark: #8f231b;
+        --accent-soft: #fdecea;
+        --shadow: 0 20px 50px rgba(31, 27, 24, 0.10), 0 4px 12px rgba(31, 27, 24, 0.06);
+        --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+    }
+
+    body {
+        background:
+            radial-gradient(1200px 600px at 80% -10%, rgba(107, 74, 54, 0.10), transparent 60%),
+            radial-gradient(900px 500px at -10% 110%, rgba(58, 42, 31, 0.10), transparent 60%),
+            var(--bg);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .topbar {
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 760px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .logo-mark {
+        width: 38px; height: 38px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-weight: 800; letter-spacing: 0.5px;
+        box-shadow: 0 6px 14px rgba(58, 42, 31, 0.25);
+    }
+
+    .brand-name {
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: -2px;
+    }
+
+    main {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 8px 16px 40px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 640px;
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px 22px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+        .card { padding: 40px 44px; }
+    }
+
+    /* Progress */
+    .progress-wrap {
+        margin-bottom: 22px;
+    }
+    .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+    .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: var(--line);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--brand), var(--brand-2));
+        border-radius: 999px;
+        transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Stage transitions */
+    .stage {
+        animation: fadeUp 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .stage.leaving {
+        animation: fadeDown 0.3s ease forwards;
+    }
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(14px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+        from { opacity: 1; transform: translateY(0); }
+        to   { opacity: 0; transform: translateY(-12px); }
+    }
+
+    /* Welcome */
+    .welcome { text-align: center; padding: 6px 0 4px; }
+    .eyebrow {
+        display: inline-block;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--brand-2);
+        background: #f3ece6;
+        padding: 6px 12px;
+        border-radius: 999px;
+        margin-bottom: 18px;
+        font-weight: 600;
+    }
+    h1 {
+        font-size: 28px;
+        line-height: 1.15;
+        margin: 0 0 10px;
+        letter-spacing: -0.5px;
+        color: var(--ink);
+    }
+    @media (min-width: 640px) {
+        h1 { font-size: 36px; }
+    }
+    .lead {
+        font-size: 16px;
+        color: var(--ink-soft);
+        margin: 0 auto 26px;
+        max-width: 460px;
+    }
+    .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 0 0 28px;
+        font-size: 12px;
+        color: var(--ink-soft);
+    }
+    .features div {
+        background: #faf7f4;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 6px;
+        text-align: center;
+    }
+    .features strong {
+        display: block;
+        color: var(--ink);
+        font-size: 13px;
+        margin-bottom: 2px;
+    }
+
+    /* Questions */
+    .q-num {
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--brand-2);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .q-title {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 0 0 22px;
+        letter-spacing: -0.3px;
+    }
+    @media (min-width: 640px) {
+        .q-title { font-size: 26px; }
+    }
+
+    .answers {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .answer {
+        width: 100%;
+        text-align: left;
+        background: #fbfaf8;
+        border: 1.5px solid var(--line);
+        border-radius: 14px;
+        padding: 16px 18px;
+        font-size: 15px;
+        color: var(--ink);
+        cursor: pointer;
+        transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        font-family: inherit;
+        line-height: 1.4;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .answer:hover {
+        border-color: var(--brand-2);
+        background: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(58, 42, 31, 0.08);
+    }
+    .answer .bullet {
+        flex-shrink: 0;
+        width: 22px; height: 22px;
+        border-radius: 50%;
+        border: 1.5px solid #d6cfc7;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        background: #fff;
+    }
+    .answer:hover .bullet {
+        border-color: var(--brand-2);
+    }
+    .answer.selected {
+        border-color: var(--brand);
+        background: #f6efe9;
+    }
+    .answer.selected .bullet {
+        border-color: var(--brand);
+        background: var(--brand);
+        box-shadow: inset 0 0 0 3px #fff;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 16px 28px;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        text-decoration: none;
+        font-family: inherit;
+        transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+        box-shadow: 0 10px 24px rgba(184, 51, 42, 0.28);
+        width: 100%;
+    }
+    .btn:hover {
+        background: var(--accent-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 14px 28px rgba(184, 51, 42, 0.32);
+    }
+    .btn:active { transform: translateY(0); }
+    .btn .arrow { transition: transform 0.2s ease; }
+    .btn:hover .arrow { transform: translateX(4px); }
+
+    /* Lead capture */
+    .form-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+    .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--ink-soft);
+    }
+    .field input {
+        width: 100%;
+        padding: 14px 16px;
+        font-size: 16px;
+        font-family: inherit;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: #fbfaf8;
+        color: var(--ink);
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .field input:focus {
+        outline: none;
+        border-color: var(--brand-2);
+        background: #fff;
+    }
+    .field.error input {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+    }
+    .err-msg {
+        color: var(--accent);
+        font-size: 12px;
+        margin-top: 6px;
+        display: none;
+    }
+    .field.error .err-msg { display: block; }
+
+    .privacy {
+        font-size: 12px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 14px;
+    }
+
+    .diagnose-tease {
+        background: linear-gradient(135deg, #3a2a1f 0%, #6b4a36 100%);
+        color: #fff;
+        padding: 22px 20px;
+        border-radius: 14px;
+        margin-bottom: 22px;
+        text-align: center;
+    }
+    .diagnose-tease h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        letter-spacing: -0.2px;
+    }
+    .diagnose-tease p {
+        margin: 0;
+        color: #e7dccf;
+        font-size: 14px;
+    }
+    .pulse {
+        display: inline-block;
+        width: 8px; height: 8px;
+        background: #6dd47e;
+        border-radius: 50%;
+        margin-right: 8px;
+        animation: pulse 1.6s infinite;
+        vertical-align: middle;
+    }
+    @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    /* Result */
+    .result-header { text-align: center; margin-bottom: 24px; }
+    .result-badge {
+        display: inline-block;
+        background: var(--accent-soft);
+        color: var(--accent-dark);
+        font-weight: 600;
+        font-size: 12px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+    .result-title {
+        font-size: 28px;
+        margin: 0 0 10px;
+        letter-spacing: -0.5px;
+        line-height: 1.15;
+    }
+    @media (min-width: 640px) {
+        .result-title { font-size: 34px; }
+    }
+    .result-desc {
+        color: var(--ink-soft);
+        font-size: 15px;
+        margin: 0 auto;
+        max-width: 480px;
+    }
+
+    .recommend-title {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--brand-2);
+        margin: 30px 0 14px;
+        text-align: center;
+    }
+
+    .cars {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+    @media (min-width: 540px) {
+        .cars { grid-template-columns: 1fr 1fr; }
+    }
+    .car {
+        background: #fbfaf8;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 16px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .car:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 22px rgba(31, 27, 24, 0.08);
+    }
+    .car-img {
+        height: 110px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #efe7df 0%, #d9cdbf 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+        position: relative;
+        overflow: hidden;
+    }
+    .car-img svg {
+        width: 78%;
+        height: auto;
+    }
+    .car-name {
+        font-weight: 700;
+        font-size: 16px;
+        margin-bottom: 2px;
+    }
+    .car-meta {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 10px;
+    }
+    .car .btn-small {
+        width: 100%;
+        background: var(--brand);
+        color: #fff;
+        border: none;
+        padding: 10px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 9px;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s ease;
+    }
+    .car .btn-small:hover { background: var(--brand-2); }
+
+    .restart {
+        text-align: center;
+        margin-top: 6px;
+    }
+    .restart button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: underline;
+        font-family: inherit;
+    }
+    .restart button:hover { color: var(--ink); }
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 12px;
+        color: var(--muted);
+    }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="logo-mark">SN</div>
+    <div>
+        <div class="brand-name">Skov &amp; Nielsen</div>
+        <div class="brand-sub">Bilforhandler · Bramming</div>
+    </div>
+</div>
+
+<main>
+    <section class="card" id="card">
+        <!-- Stages renders here -->
+    </section>
+</main>
+
+<footer>
+    © Skov &amp; Nielsen, Bramming · Bilpsykologen er en vejledende test
+</footer>
+
+<script>
+(function () {
+    const questions = [
+        {
+            title: "Hvad gemmer der sig i dit bagagerum lige nu?",
+            answers: [
+                { text: "Ingenting. Det er støvsuget og klar til fremvisning.", points: { B: 1 } },
+                { text: "To glemte indkøbsposer, en sammenklappet paraply og noget legetøj.", points: { A: 1 } },
+                { text: "Halvdelen af min værktøjskasse, mudrede gummistøvler eller sportsudstyr.", points: { A: 0.5, C: 0.5 } }
+            ]
+        },
+        {
+            title: "Det er fredag eftermiddag, og du holder i kø på motorvejen. Hvad gør du?",
+            answers: [
+                { text: "Slår den adaptive fartpilot til, tænder for sædevarmen og nyder en podcast.", points: { B: 1 } },
+                { text: "Trommer utålmodigt på rattet og overvejer at skyde genvej ad bivejene.", points: { B: 1 } },
+                { text: "Sukker dybt, mens jeg rækker kiks og juicebrikker om på bagsædet.", points: { A: 1 } }
+            ]
+        },
+        {
+            title: "Hvad skal din bil udstråle, når den holder i indkørslen?",
+            answers: [
+                { text: "Jeg har styr på mit liv, og jeg sætter pris på godt design.", points: { B: 1 } },
+                { text: "Jeg er fornuftig, økonomisk og har truffet det kloge valg.", points: { A: 1 } },
+                { text: "Jeg er klar på eventyr – og den må gerne være praktisk eller grøn.", points: { C: 1 } }
+            ]
+        },
+        {
+            title: "Det er lørdag formiddag. Hvilken \"mission\" skal bilen typisk ud på?",
+            answers: [
+                { text: "Den skal spændes for traileren med haveaffald eller have cykler bagi.", points: { A: 1 } },
+                { text: "Vi skal på weekendtur eller besøg – den skal bare glide lydløst på landevejen.", points: { B: 1 } },
+                { text: "Missionen er lokal genoptankning! Ned til supermarkedet, billigst muligt.", points: { C: 1 } }
+            ]
+        },
+        {
+            title: "Hvordan har du det med skærme og teknologi i bilen?",
+            answers: [
+                { text: "Giv mig et gigantisk rumskib af en skærm! Jeg vil styre alt digitalt.", points: { B: 1 } },
+                { text: "Det skal bare fungere. Hvis knapperne er gemt i undermenuer, står jeg af.", points: { A: 1 } },
+                { text: "Vigtigst er, at skærmen viser mit forbrug, og hvor grønt jeg kører.", points: { C: 1 } }
+            ]
+        }
+    ];
+
+    const personas = {
+        A: {
+            name: "Den Logiske Hverdagshelt",
+            tagline: "Praktisk · Økonomisk · Familievenlig",
+            description: "Du er rygraden i den danske bilpark. Din bil er ikke et statussymbol – den er et stykke værktøj, der skal løse hverdagens opgaver: skole, indkøb, fritidsaktiviteter og den lejlighedsvise tur til genbrugspladsen. Du sætter pris på lavt brændstofforbrug, lave serviceudgifter og en kabine med plads til hele familien (og hunden). Du går efter det kloge valg – ikke det prangende.",
+            cars: [
+                { name: "Skoda Octavia Combi", meta: "Diesel · Familiebil", color1: "#3a4a5a", color2: "#1f2a36" },
+                { name: "Toyota Corolla Touring", meta: "Hybrid · Driftsikker", color1: "#5a4e3a", color2: "#352c1f" }
+            ]
+        },
+        B: {
+            name: "Asfalt-Æstetikeren",
+            tagline: "Komfort · Tech · Køreglæde",
+            description: "For dig er bilen en oplevelse. Det skal være lækre materialer, en stor skærm, præcis styring og en motor, der svarer, når du beder den om det. Du er villig til at investere i komfort og design, fordi bilen er en forlængelse af din personlige stil. Du nyder turen lige så meget som destinationen – og helst med en god lydanlæg og en kølig læderkabine.",
+            cars: [
+                { name: "BMW 3-serie Touring", meta: "Mild hybrid · Premium", color1: "#1a2330", color2: "#0c121b" },
+                { name: "Audi A5 Sportback", meta: "Benzin · Designikon", color1: "#4a4a4a", color2: "#1c1c1c" }
+            ]
+        },
+        C: {
+            name: "Den Grønne Fornuft",
+            tagline: "Miljøbevidst · El/Hybrid · Fremtidssikret",
+            description: "Du ser bilen som en del af det store regnestykke. Den skal være effektiv, fremtidssikret og helst trække strøm fra stikkontakten frem for fra pumpen. Du vil have lavt forbrug, lav vægtafgift og en god samvittighed med på turen. Du er nysgerrig på ny teknologi, og du elsker, når økonomi og miljø går hånd i hånd.",
+            cars: [
+                { name: "Hyundai Kona Electric", meta: "Elbil · 484 km rækkevidde", color1: "#2f5a4a", color2: "#16352a" },
+                { name: "Kia Niro Plug-in Hybrid", meta: "PHEV · Lavt forbrug", color1: "#3a6650", color2: "#1c3a2c" }
+            ]
+        }
+    };
+
+    const card = document.getElementById('card');
+
+    const state = {
+        step: 'welcome',
+        qIndex: 0,
+        scores: { A: 0, B: 0, C: 0 },
+        lead: { name: '', email: '', phone: '' },
+        result: null
+    };
+
+    function transitionTo(renderFn) {
+        const current = card.querySelector('.stage');
+        if (current) {
+            current.classList.add('leaving');
+            setTimeout(() => {
+                card.innerHTML = '';
+                renderFn();
+            }, 280);
+        } else {
+            card.innerHTML = '';
+            renderFn();
+        }
+    }
+
+    function renderProgress(currentStep, totalSteps) {
+        const pct = Math.round((currentStep / totalSteps) * 100);
+        return `
+            <div class="progress-wrap">
+                <div class="progress-meta">
+                    <span>Spørgsmål ${currentStep} af ${totalSteps}</span>
+                    <span>${pct}%</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
+        `;
+    }
+
+    function renderWelcome() {
+        const html = `
+            <div class="stage">
+                <div class="welcome">
+                    <span class="eyebrow">Bilpsykologen</span>
+                    <h1>Bilpsykologen hos Skov &amp; Nielsen</h1>
+                    <p class="lead">Find din sande bil-persona på 60 sekunder.</p>
+                    <div class="features">
+                        <div><strong>5</strong>korte spørgsmål</div>
+                        <div><strong>60 sek.</strong>at gennemføre</div>
+                        <div><strong>3</strong>mulige diagnoser</div>
+                    </div>
+                    <button class="btn" id="startBtn">
+                        Start Test <span class="arrow">→</span>
+                    </button>
+                </div>
+            </div>
+        `;
+        card.innerHTML = html;
+        document.getElementById('startBtn').addEventListener('click', () => {
+            state.step = 'question';
+            state.qIndex = 0;
+            transitionTo(renderQuestion);
+        });
+    }
+
+    function renderQuestion() {
+        const q = questions[state.qIndex];
+        const answersHtml = q.answers.map((a, i) => `
+            <button class="answer" data-i="${i}">
+                <span class="bullet"></span>
+                <span>${a.text}</span>
+            </button>
+        `).join('');
+
+        card.innerHTML = `
+            <div class="stage">
+                ${renderProgress(state.qIndex + 1, questions.length)}
+                <div class="q-num">Spørgsmål ${state.qIndex + 1}</div>
+                <h2 class="q-title">${q.title}</h2>
+                <div class="answers">${answersHtml}</div>
+            </div>
+        `;
+
+        const buttons = card.querySelectorAll('.answer');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const i = parseInt(btn.dataset.i, 10);
+                buttons.forEach(b => b.style.pointerEvents = 'none');
+                btn.classList.add('selected');
+                const points = q.answers[i].points;
+                Object.keys(points).forEach(key => {
+                    state.scores[key] = (state.scores[key] || 0) + points[key];
+                });
+                setTimeout(() => {
+                    if (state.qIndex < questions.length - 1) {
+                        state.qIndex++;
+                        transitionTo(renderQuestion);
+                    } else {
+                        state.step = 'lead';
+                        transitionTo(renderLeadCapture);
+                    }
+                }, 380);
+            });
+        });
+    }
+
+    function renderLeadCapture() {
+        card.innerHTML = `
+            <div class="stage">
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span>Næsten færdig</span>
+                        <span>100%</span>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+                </div>
+
+                <div class="diagnose-tease">
+                    <h2><span class="pulse"></span>Diagnosen er klar</h2>
+                    <p>Bilpsykologen har stillet din diagnose!</p>
+                </div>
+
+                <p class="lead" style="text-align:center; margin-bottom:22px; font-size:15px;">
+                    Indtast dine oplysninger for at se dit resultat og modtage dine personlige bil-anbefalinger fra Skov &amp; Nielsen i Bramming.
+                </p>
+
+                <form id="leadForm" novalidate>
+                    <div class="form-grid">
+                        <div class="field" id="f-name">
+                            <label for="name">Navn</label>
+                            <input id="name" type="text" autocomplete="name" placeholder="Dit fulde navn" />
+                            <div class="err-msg">Indtast venligst dit navn.</div>
+                        </div>
+                        <div class="field" id="f-email">
+                            <label for="email">E-mail</label>
+                            <input id="email" type="email" autocomplete="email" placeholder="dig@eksempel.dk" />
+                            <div class="err-msg">Indtast en gyldig e-mailadresse.</div>
+                        </div>
+                        <div class="field" id="f-phone">
+                            <label for="phone">Telefonnummer</label>
+                            <input id="phone" type="tel" autocomplete="tel" placeholder="12 34 56 78" />
+                            <div class="err-msg">Indtast venligst dit telefonnummer.</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn">
+                        Se min diagnose <span class="arrow">→</span>
+                    </button>
+
+                    <p class="privacy">
+                        Vi gemmer dine oplysninger sikkert og deler dem aldrig med tredjepart.
+                    </p>
+                </form>
+            </div>
+        `;
+
+        document.getElementById('leadForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+            let valid = true;
+            document.getElementById('f-name').classList.toggle('error', !name);
+            document.getElementById('f-email').classList.toggle('error', !emailOk);
+            document.getElementById('f-phone').classList.toggle('error', !phone);
+            if (!name || !emailOk || !phone) valid = false;
+
+            if (!valid) return;
+
+            state.lead = { name, email, phone };
+            state.result = computeResult();
+            state.step = 'result';
+            transitionTo(renderResult);
+        });
+    }
+
+    function computeResult() {
+        const entries = Object.entries(state.scores);
+        entries.sort((a, b) => b[1] - a[1]);
+        return entries[0][0];
+    }
+
+    function carSvg(c1, c2) {
+        return `
+            <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="body-${c1.replace('#','')}" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="${c1}"/>
+                        <stop offset="100%" stop-color="${c2}"/>
+                    </linearGradient>
+                </defs>
+                <ellipse cx="100" cy="86" rx="78" ry="5" fill="rgba(0,0,0,0.18)"/>
+                <path d="M20 70 Q22 50 42 46 L70 36 Q88 30 110 30 L140 32 Q160 36 178 56 L184 64 Q186 70 182 72 L20 72 Z"
+                      fill="url(#body-${c1.replace('#','')})"/>
+                <path d="M60 46 Q76 36 96 36 L120 36 Q138 38 152 50 L120 50 Z" fill="rgba(255,255,255,0.55)"/>
+                <path d="M96 36 L96 50" stroke="rgba(0,0,0,0.2)" stroke-width="1.2"/>
+                <circle cx="58" cy="74" r="11" fill="#15171a"/>
+                <circle cx="58" cy="74" r="5" fill="#3a3d42"/>
+                <circle cx="148" cy="74" r="11" fill="#15171a"/>
+                <circle cx="148" cy="74" r="5" fill="#3a3d42"/>
+                <rect x="172" y="50" width="10" height="6" rx="1.5" fill="#ffd66e"/>
+            </svg>
+        `;
+    }
+
+    function renderResult() {
+        const key = state.result;
+        const p = personas[key];
+        const carsHtml = p.cars.map(c => `
+            <div class="car">
+                <div class="car-img">${carSvg(c.color1, c.color2)}</div>
+                <div class="car-name">${c.name}</div>
+                <div class="car-meta">${c.meta}</div>
+                <button class="btn-small" type="button">Book prøvetur</button>
+            </div>
+        `).join('');
+
+        card.innerHTML = `
+            <div class="stage">
+                <div class="result-header">
+                    <span class="result-badge">Din diagnose · Persona ${key}</span>
+                    <h1 class="result-title">${p.name}</h1>
+                    <p class="lead" style="margin-bottom: 6px; font-size: 14px; color: var(--brand-2); font-weight: 600;">${p.tagline}</p>
+                    <p class="result-desc">${p.description}</p>
+                </div>
+
+                <div class="recommend-title">Skov &amp; Nielsen anbefaler lige nu disse modeller til dig:</div>
+                <div class="cars">${carsHtml}</div>
+
+                <div class="restart">
+                    <button id="restartBtn" type="button">Tag testen igen</button>
+                </div>
+            </div>
+        `;
+
+        card.querySelectorAll('.car .btn-small').forEach(b => {
+            b.addEventListener('click', () => {
+                b.textContent = "✓ Vi kontakter dig snarest";
+                b.style.background = "#2f5a4a";
+            });
+        });
+
+        document.getElementById('restartBtn').addEventListener('click', () => {
+            state.step = 'welcome';
+            state.qIndex = 0;
+            state.scores = { A: 0, B: 0, C: 0 };
+            state.lead = { name: '', email: '', phone: '' };
+            state.result = null;
+            transitionTo(renderWelcome);
+        });
+    }
+
+    renderWelcome();
+})();
+</script>
+</body>
+</html>
